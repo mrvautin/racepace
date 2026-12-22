@@ -1,0 +1,40 @@
+# RacePace
+
+> RacePace is a free, open-source Garmin race pace data field (Connect IQ) for runners. Enter a race distance and goal finish time, and one screen on a Garmin watch shows live ahead/behind goal pace, the projected finish time, and pace, heart rate and running power.
+
+- Get it free: https://apps.garmin.com/apps/44405c69-eb9b-4489-8685-c635ea78947d (Garmin Connect IQ Store)
+- Full guide: https://mrvautin.github.io/racepace/
+- Source code (MIT licence): https://github.com/mrvautin/racepace
+
+## What it shows
+
+Up to six values at once, three per row, from:
+
+- Ahead/Behind: how far ahead of or behind goal pace you are right now, green or red
+- Projected Finish: your finish time if you keep your current pace
+- Finish +/-: how far the projected finish is from your goal time
+- Current Pace, Average Pace, Km/Mi Split Pace and Target Pace (the pace your goal needs)
+- Heart Rate and Average Heart Rate, coloured by Garmin heart rate zone
+- Power and Average Power (running power in watts)
+- Distance and Elapsed Time
+
+Round screens also show a race progress ring and a heart rate zone arc around the edge. Optional pace alerts vibrate when you fall behind goal pace and again when you're back on it.
+
+## Layouts
+
+- Race (default): Current Pace, Average Pace, Ahead/Behind; Projected Finish
+- Training: Current Pace, Distance; Average Pace, Elapsed Time; heart rate at the bottom centre
+- Power: Current Pace, Power, Average Power; Distance, Elapsed Time; heart rate at the bottom centre
+- Custom: choose which values show and in which row, from Garmin Connect on a phone. A custom layout is kept while a preset is in use.
+
+## Setup
+
+1. Install RacePace from the Connect IQ Store, in the Connect IQ app or Garmin Express.
+2. Add it to a run activity as a 1-field data screen (hold MENU on a data screen, Edit Layout, 1-field, pick RacePace).
+3. In the activity's Settings, Connect IQ Fields, RacePace, press MENU to set race distance (5K, 10K, half marathon, marathon or custom), goal time, units (km or miles) and layout. Or set it from Garmin Connect on a phone.
+
+## Compatible Garmin watches
+
+Forerunner 165, 170, 245, 255, 265, 570, 745, 945, 955, 965, 970; fēnix (Fenix) 6, 7, 8 and E; epix (Gen 2) and epix Pro; Enduro, Enduro 2, Enduro 3; Venu 2, 3, 4; vívoactive 4, 5, 6; Instinct 3 AMOLED; MARQ (Gen 2), quatix 6/7/8, tactix 7/8/Delta, D2 Mach 1 Pro and Air X15. The vívoactive 4/4S, Forerunner 245, fēnix 6/6S and Enduro have less memory for data fields, so they don't show the heart rate zone arc, a custom race distance set on the watch is a whole number of km or miles, and layout is chosen from the phone.
+
+RacePace is an independent app, not made or endorsed by Garmin.
