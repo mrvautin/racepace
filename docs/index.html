@@ -3,20 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RacePace: free goal pace, heart rate and power data field for Garmin</title>
-<meta name="description" content="RacePace is a free Garmin Connect IQ data field. Race to a goal time with live ahead/behind and projected finish, run easy by heart rate, or run to power, all on one screen.">
-<meta property="og:title" content="RacePace: will you hit your goal time?">
+<title>RacePace: free Garmin race pace and finish time data field</title>
+<meta name="description" content="RacePace is a free Garmin race pace data field for Forerunner, fēnix (Fenix), epix and more. See live ahead/behind your goal pace and your projected finish time, run easy by heart rate, or run to power, all on one screen.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mrvautin.github.io/racepace/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mrvautin.github.io/racepace/">
+<meta property="og:site_name" content="RacePace">
+<meta property="og:title" content="RacePace: free Garmin data field. Will you hit your goal time?">
 <meta property="og:description" content="Free Garmin data field: live goal pace, ahead/behind, projected finish, heart rate zones and running power on one screen.">
-<meta property="og:image" content="images/hero.png">
+<meta property="og:image" content="https://mrvautin.github.io/racepace/images/hero.png">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="RacePace on a Garmin Forerunner 955 showing 53 seconds ahead of goal pace and a projected 25:24 finish">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "RacePace",
+  "description": "A free Garmin Connect IQ data field for runners. Shows live ahead/behind goal pace, projected finish time, current, average, split and target pace, heart rate zones and running power on one screen, with Race, Training and Power layouts.",
+  "applicationCategory": "SportsApplication",
+  "applicationSubCategory": "Garmin Connect IQ data field",
+  "operatingSystem": "Garmin Connect IQ",
+  "url": "https://mrvautin.github.io/racepace/",
+  "downloadUrl": "https://apps.garmin.com/apps/44405c69-eb9b-4489-8685-c635ea78947d",
+  "installUrl": "https://apps.garmin.com/apps/44405c69-eb9b-4489-8685-c635ea78947d",
+  "image": "https://mrvautin.github.io/racepace/images/hero.png",
+  "screenshot": [
+    "https://mrvautin.github.io/racepace/images/race-layout.png",
+    "https://mrvautin.github.io/racepace/images/training-layout.png",
+    "https://mrvautin.github.io/racepace/images/power-layout.png"
+  ],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "isAccessibleForFree": true,
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/mrvautin/racepace",
+  "author": { "@type": "Person", "name": "mrvautin", "url": "https://github.com/mrvautin" }
+}
+</script>
 </head>
 <body>
 
 <header class="top">
-  <a class="brand" href="#">RacePace <span class="tag">FREE</span></a>
+  <a class="brand" href="#"><img class="brand-icon" src="favicon.svg" width="30" height="30" alt=""><span>RacePace <span class="tag">FREE</span><small>for Garmin watches</small></span></a>
   <nav>
     <a href="#layouts">Layouts</a>
     <a href="#train">Train with it</a>
@@ -29,12 +63,14 @@
 
 <section class="hero">
   <div class="hero-text">
-    <h1>Your goal time, <em>live on your wrist.</em></h1>
-    <p class="lead">RacePace is a free data field for Garmin watches. Tell it your race distance and goal time, and it shows you live whether you're ahead or behind, and the finish time you're on track for. It also shows heart rate and running power, so the same field works for race day, easy runs and power-based training.</p>
+    <p class="eyebrow"><svg class="watch-glyph" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 2h8l1 4H7zM7 18h10l-1 4H8z" fill="currentColor" opacity=".55"/><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8.5V12l2.5 1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Garmin Connect IQ data field</p>
+    <h1>Your goal time, <em>live on your Garmin.</em></h1>
+    <p class="lead">RacePace is a free <strong>race pace data field for Garmin running watches</strong>, from the Connect IQ Store. Tell it your race distance and goal time, and it shows you live whether you're ahead or behind, and the finish time you're on track for. It also shows heart rate and running power, so the same field works for race day, easy runs and power-based training.</p>
     <p class="cta-row">
-      <a class="cta" href="https://apps.garmin.com/apps/44405c69-eb9b-4489-8685-c635ea78947d">Get it free on the Connect IQ Store</a>
+      <a class="cta" href="https://apps.garmin.com/apps/44405c69-eb9b-4489-8685-c635ea78947d">Get it free on Garmin Connect IQ</a>
       <a class="link" href="https://github.com/mrvautin/racepace">Source on GitHub</a>
     </p>
+    <p class="works-with">Works with Garmin watches including the <a href="#devices">Forerunner 970, 965 and 265, fēnix 8 and 7, epix Pro, Enduro 3, Venu, vívoactive, Instinct, MARQ and more</a>.</p>
   </div>
   <img class="hero-img" src="images/hero.png" width="1440" height="720" alt="RacePace on a Garmin Forerunner 955: current pace 5:06, average 5:04, 53 seconds ahead of goal pace, and a projected 25:24 finish, with the race progress ring and heart rate zone arc around the edge">
 </section>
@@ -89,7 +125,7 @@
   <article class="guide">
     <h3>Race day: run even, not hopeful</h3>
     <ol>
-      <li><strong>Set it up the night before.</strong> Enter the distance and goal time on the watch or phone and choose the <strong>Race</strong> layout. RacePace works out your target pace per km or mile.</li>
+      <li><strong>Set it up the night before.</strong> Enter the distance and goal time on the watch or phone and choose the <strong>Race</strong> layout. RacePace works out your race pace per km or mile, so there's no pace band to print or marathon pace to memorise.</li>
       <li><strong>Ignore the first few hundred metres.</strong> GPS needs a little distance to settle, and start-line crowds make early pace meaningless. Current Pace smooths over 100 m by default.</li>
       <li><strong>Steer by Ahead/Behind.</strong> Small numbers either side of zero mean you're on plan. A big green number early on usually means you're spending energy you'll need later, so ease back.</li>
       <li><strong>Check Projected Finish when it gets hard.</strong> It answers "can I still make it?" at a glance. If it drifts past your goal, decide calmly whether to push or to settle for a strong finish.</li>
@@ -202,6 +238,14 @@
 <section id="faq">
   <h2>FAQ</h2>
   <details>
+    <summary>Does it work on the Forerunner 970 or fēnix 8?</summary>
+    <p>Yes. RacePace runs on the Forerunner 970, 965, 955, 570, 265 and 255, every fēnix (Fenix) 8, 7 and 6 model, epix Pro, Enduro 3 and many more. See the <a href="#devices">full list of Garmin watches</a>. Newly released watches are added once Garmin publishes support for developers.</p>
+  </details>
+  <details>
+    <summary>Do I still need a pace band?</summary>
+    <p>No. A pace band gives you split times to check at each marker. RacePace works out your race pace from your goal time and tells you continuously how far ahead or behind you are, and the finish time you're on track for, so there's nothing to print or work out mid-race.</p>
+  </details>
+  <details>
     <summary>Is it really free?</summary>
     <p>Yes. RacePace is free on the Connect IQ Store and open source under the MIT License.</p>
   </details>
@@ -240,10 +284,10 @@
 </section>
 
 <section id="devices">
-  <h2>Compatible watches</h2>
+  <h2>Compatible Garmin watches</h2>
   <ul class="devices">
     <li><strong>Forerunner:</strong> 165 / 165 Music, 170 / 170 Music, 245 / 245 Music, 255 / 255 Music / 255S / 255S Music, 265 / 265S, 570, 745, 945 / 945 LTE, 955, 965, 970</li>
-    <li><strong>fēnix:</strong> 6 / 6S / 6 Pro / 6S Pro / 6X Pro, 7 / 7S / 7X, 7 Pro / 7S Pro / 7X Pro, 8, 8 Solar, 8 Pro, E</li>
+    <li><strong>fēnix (Fenix):</strong> 6 / 6S / 6 Pro / 6S Pro / 6X Pro, 7 / 7S / 7X, 7 Pro / 7S Pro / 7X Pro, 8, 8 Solar, 8 Pro, E</li>
     <li><strong>epix:</strong> epix (Gen 2), epix Pro (Gen 2)</li>
     <li><strong>Enduro:</strong> Enduro, Enduro 2, Enduro 3</li>
     <li><strong>Venu:</strong> 2 / 2S / 2 Plus, 3 / 3S, 4</li>
@@ -256,13 +300,13 @@
 
 <section class="final">
   <h2>Run your next race with a plan you can see</h2>
-  <a class="cta" href="https://apps.garmin.com/apps/44405c69-eb9b-4489-8685-c635ea78947d">Get RacePace free</a>
+  <a class="cta" href="https://apps.garmin.com/apps/44405c69-eb9b-4489-8685-c635ea78947d">Get RacePace free for your Garmin</a>
 </section>
 
 </main>
 
 <footer>
-  <p>RacePace is free and open source under the <a href="https://github.com/mrvautin/racepace/blob/main/LICENSE">MIT License</a>. Not affiliated with Garmin.</p>
+  <p>RacePace is free and open source under the <a href="https://github.com/mrvautin/racepace/blob/main/LICENSE">MIT License</a>. RacePace is an independent app and is not made or endorsed by Garmin. Garmin, Connect IQ, Forerunner, fēnix and the other watch names are trademarks of Garmin Ltd. or its subsidiaries.</p>
 </footer>
 
 </body>
