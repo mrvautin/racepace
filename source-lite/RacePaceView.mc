@@ -319,10 +319,11 @@ class RacePaceFieldView extends WatchUi.DataField {
         var h = dc.getHeight();
         _w = w.toFloat();
         _h = h.toFloat();
-        // All the lite watches are round, and a square field is the
-        // whole screen (the 1-field layout). Checked this way because
-        // System.getDeviceSettings() allocates more than this screen
-        // has spare.
+        // A square field is the whole screen (the 1-field layout). All
+        // the lite watches are round except the Venu Sq, where treating
+        // its square screen as round only makes the text a little
+        // smaller. Checked this way because System.getDeviceSettings()
+        // allocates more than this screen has spare.
         _isRound = (w == h);
 
         refreshLayout();

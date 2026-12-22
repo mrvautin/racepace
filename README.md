@@ -45,7 +45,7 @@ The [guide](https://mrvautin.github.io/racepace/) covers it all in detail:
 
 ## Compatible devices
 
-Recent Forerunner, fēnix, epix, Enduro, Venu, vívoactive, Instinct 3 AMOLED, MARQ, quatix, tactix and D2 watches. See the [full list](https://mrvautin.github.io/racepace/#devices). If your watch isn't there, [open an issue](https://github.com/mrvautin/racepace/issues) to request it.
+Forerunner (including the 970), fēnix (including the fēnix 9), epix, Enduro, Venu, vívoactive, Instinct AMOLED, Descent, MARQ, quatix, tactix and D2 watches. See the [full list](https://mrvautin.github.io/racepace/#devices). If your watch isn't there, [open an issue](https://github.com/mrvautin/racepace/issues) to request it.
 
 ## Development
 

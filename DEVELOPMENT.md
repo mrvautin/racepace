@@ -37,11 +37,11 @@ Before releasing, build every watch in the manifest. A change that compiles for 
 | `resources/` | Settings (`properties.xml`, `settings/settings.xml`), text (`strings/strings.xml`), the icon and the screenshots used by the README. |
 | `docs/` | The website, published with GitHub Pages. |
 
-`monkey.jungle` picks the screen for each watch. Most use `source;source-full`. The vívoactive 4 / 4S, Forerunner 245, fēnix 6 / 6S and Enduro use `source;source-lite`.
+`monkey.jungle` picks the screen for each watch. Most use `source;source-full`. The Forerunner 55 and 245, vívoactive 4 / 4S, Venu, Venu Sq, fēnix 6 / 6S and Enduro use `source;source-lite`.
 
 ## The 32 KB watches
 
-Those six watches give a data field 32 KB of memory, and RacePace uses nearly all of it. The fēnix 6 is the tightest, with about 100–200 bytes to spare when 6 values are shown. Anything new has to be measured there before it ships.
+These watches give a data field 32 KB of memory, and RacePace uses nearly all of it. The fēnix 6 is the tightest, with about 100–200 bytes to spare when 6 values are shown. Anything new has to be measured there before it ships.
 
 To keep them working:
 

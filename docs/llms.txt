@@ -35,6 +35,6 @@ Round screens also show a race progress ring and a heart rate zone arc around th
 
 ## Compatible Garmin watches
 
-Forerunner 165, 170, 245, 255, 265, 570, 745, 945, 955, 965, 970; fēnix (Fenix) 6, 7, 8 and E; epix (Gen 2) and epix Pro; Enduro, Enduro 2, Enduro 3; Venu 2, 3, 4; vívoactive 4, 5, 6; Instinct 3 AMOLED; MARQ (Gen 2), quatix 6/7/8, tactix 7/8/Delta, D2 Mach 1 Pro and Air X15. The vívoactive 4/4S, Forerunner 245, fēnix 6/6S and Enduro have less memory for data fields, so they don't show the heart rate zone arc, a custom race distance set on the watch is a whole number of km or miles, and layout is chosen from the phone.
+Forerunner 55, 70, 165, 170, 245, 255, 265, 570, 645 Music, 745, 945, 955, 965, 970; fēnix (Fenix) 5 Plus, 6, 7, 8, 9 and E; epix (Gen 2) and epix Pro; Enduro, Enduro 2, Enduro 3, Enduro 4; Venu, Venu Sq, Venu Sq 2, Venu 2, 3, 4 and X1; vívoactive 4, 5, 6; Instinct 3 AMOLED and Instinct Crossover AMOLED; Descent Mk3 and G2; MARQ (Gen 2 and Gen 3), quatix 6/7/8, tactix 7/8/Delta, D2 Mach 1, Mach 1 Pro, Mach 2, Mach 2 Pro, Air X10 and Air X15. The Forerunner 55 and 245, vívoactive 4/4S, Venu, Venu Sq, fēnix 6/6S and Enduro have less memory for data fields, so they don't show the heart rate zone arc, a custom race distance set on the watch is a whole number of km or miles, and layout is chosen from the phone.
 
 RacePace is an independent app, not made or endorsed by Garmin.
