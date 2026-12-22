@@ -33,7 +33,31 @@ class RacePaceDistanceMenuDelegate extends WatchUi.Menu2InputDelegate {
             RacePaceCalc.setRaceDistanceM(42195.0);
             WatchUi.popView(WatchUi.SLIDE_IMMEDIATE);
         } else if (id == :dCustom) {
-            WatchUi.pushView(new RacePaceCustomDistanceMenu(), new RacePaceCustomDistanceMenuDelegate(), WatchUi.SLIDE_IMMEDIATE);
+            openCustom();
         }
+    }
+
+    (:fullOnly)
+    private function openCustom() as Void {
+        WatchUi.pushView(new RacePaceCustomDistanceMenu(), new RacePaceCustomDistanceMenuDelegate(), WatchUi.SLIDE_IMMEDIATE);
+    }
+
+    // 32 KB watches: whole km/mi only, from one list, because the
+    // units-and-tenths picker doesn't fit in their memory. Tenths can
+    // still be set from the phone.
+    (:liteOnly)
+    private function openCustom() as Void {
+        var whole = (RacePaceCalc.getRaceDistanceM() / RacePaceCalc.unitDistanceMeters()).toNumber();
+        WatchUi.pushView(
+            new RacePaceValueMenu("Distance (" + RacePaceCalc.unitLabel() + ")", 1, 200, whole, "%d"),
+            new RacePaceValueMenuDelegate(method(:onCustomPicked)),
+            WatchUi.SLIDE_IMMEDIATE
+        );
+    }
+
+    // Public: see RacePaceTimeMenu.onHoursPicked for why.
+    (:liteOnly)
+    public function onCustomPicked(value as Number) as Void {
+        RacePaceCalc.setRaceDistanceM(value * RacePaceCalc.unitDistanceMeters());
     }
 }

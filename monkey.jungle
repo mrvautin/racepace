@@ -1,13 +1,19 @@
 project.manifest = manifest.xml
 
+# Optimise for code size. It saves the 32 KB watches about 350 bytes, which
+# they need. The jungle only allows this project-wide, not per watch.
+project.optimization = 3z
+
 # Shared code is in source/. Most watches use the full screen in
 # source-full/. Watches that give data fields only 32 KB of memory use
 # the simpler screen in source-lite/, because the full one runs out of
 # memory there.
 base.sourcePath = source;source-full
+base.excludeAnnotations = liteOnly
 #
 # Code tagged (:fullOnly) in source/ is only used by the full screen, so
-# it's left out of the lite builds to save their scarce memory.
+# it's left out of the lite builds to save their scarce memory. Code
+# tagged (:liteOnly) is a smaller stand-in used only by the lite builds.
 vivoactive4.sourcePath = source;source-lite
 vivoactive4.excludeAnnotations = fullOnly
 vivoactive4s.sourcePath = source;source-lite

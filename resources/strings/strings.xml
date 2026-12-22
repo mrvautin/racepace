@@ -5,6 +5,11 @@
     <string id="unitsTitle">Distance Units (km or mi)</string>
     <string id="unitsKm">Kilometers</string>
     <string id="unitsMiles">Miles</string>
+    <string id="layoutTitle">Layout (changing any value below switches to Custom)</string>
+    <string id="layoutRace">Race - pace, ahead/behind, projected finish</string>
+    <string id="layoutTraining">Training - pace, heart rate, distance, time</string>
+    <string id="layoutPower">Power - power, pace, distance, time, heart rate</string>
+    <string id="layoutCustom">Custom - your own choices below</string>
     <string id="posCurrentTitle">Current Pace (real-time)</string>
     <string id="posAverageTitle">Average Pace (whole activity so far)</string>
     <string id="posSplitTitle">Km/Mi Split Pace (current km/mile, live)</string>
@@ -14,8 +19,10 @@
     <string id="posFinishTitle">Projected Finish (at current pace)</string>
     <string id="posDistanceTitle">Distance (covered so far)</string>
     <string id="posElapsedTitle">Elapsed Time (timer time)</string>
-    <string id="posHeartRateTitle">Heart Rate (coloured by HR zone)</string>
+    <string id="posHeartRateTitle">Heart Rate (coloured by HR zone; at the bottom centre on full round screens)</string>
     <string id="posAvgHeartRateTitle">Average Heart Rate (coloured by HR zone)</string>
+    <string id="posPowerTitle">Power (3-second average, watts)</string>
+    <string id="posAvgPowerTitle">Average Power (whole activity so far)</string>
     <string id="posHidden">Hidden</string>
     <string id="posTop">Top row (max 3)</string>
     <string id="posBottom">Bottom row (max 3)</string>

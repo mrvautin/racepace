@@ -24,10 +24,22 @@
         <property id="finishTimeMin" type="number">30</property>
 
         <!--
+            Layout: 0 = Race, 1 = Training, 2 = Power (fixed presets, see
+            RacePaceCalc.LAYOUT_CODES), 3 = Custom (the p* placements
+            below). Presets never change the p* values, so a custom
+            layout is kept while a preset is in use. Changing any p*
+            value on the phone switches this to Custom, and a custom
+            layout from before this setting existed is kept too (see
+            RacePaceCalc.syncLayout()).
+        -->
+        <property id="layout" type="number">0</property>
+
+        <!--
             Where each value shows: 0 = hidden, 1 = top row, 2 = bottom
-            row (Garmin Connect Mobile/Express only - not exposed
-            on-device, since the watch's own settings menu is for race
-            parameters, not layout). Each row holds at most 3 values;
+            row. Heart Rate in either row is drawn at the bottom centre
+            instead when the field fills a round screen. Garmin
+            Connect Mobile/Express only - not exposed on-device, since the
+            watch's own settings menu is for race parameters, not layout. Each row holds at most 3 values;
             extras are dropped in a fixed order and the watch shows a
             warning (see RacePaceCalc.buildRows()). Keyed p<ITEM_* id>
             (short to save memory on 32 KB watches). Hidden values free
@@ -46,6 +58,8 @@
         <property id="p8" type="number">0</property> <!-- Elapsed Time -->
         <property id="p9" type="number">0</property> <!-- Heart Rate -->
         <property id="p10" type="number">0</property> <!-- Average Heart Rate -->
+        <property id="p11" type="number">0</property> <!-- Power -->
+        <property id="p12" type="number">0</property> <!-- Average Power -->
 
         <!--
             Race progress ring around the screen edge, with a marker for

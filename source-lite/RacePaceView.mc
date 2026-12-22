@@ -63,6 +63,9 @@ class RacePaceFieldView extends WatchUi.DataField {
     // the user profile, not mid-activity.
     private var _heartRate as Number?;
     private var _avgHeartRate as Number?;
+    // Power (W), smoothed, and the activity average. See the full view.
+    private var _power as Number?;
+    private var _avgPower as Number?;
     private var _hrZones as Array<Number>?;
     private var _hrZonesLoaded as Boolean = false;
 
@@ -94,6 +97,12 @@ class RacePaceFieldView extends WatchUi.DataField {
         _heartRate = info.currentHeartRate;
         // Garmin's own whole-activity average (excludes paused time).
         _avgHeartRate = info.averageHeartRate;
+        // Watches with no power support (e.g. FR245, vivoactive 4) don't
+        // have these fields at all, and reading them would crash.
+        if (info has :currentPower) {
+            _power = RacePaceCalc.smoothPower(_power, info.currentPower);
+            _avgPower = info.averagePower;
+        }
         if (!_hrZonesLoaded) {
             _hrZonesLoaded = true;
             _hrZones = loadHeartRateZones();
@@ -180,6 +189,9 @@ class RacePaceFieldView extends WatchUi.DataField {
             return;
         }
         _layoutVersion = RacePaceCalc.settingsVersion;
+        // Here rather than in the app's onStart(), where reading
+        // properties fails on older watches.
+        RacePaceCalc.syncLayout();
         var rows = RacePaceCalc.buildRows();
         _top = rows[0] as Array<Number>;
         _bottom = rows[1] as Array<Number>;
@@ -447,11 +459,13 @@ class RacePaceFieldView extends WatchUi.DataField {
             // Under a minute a delta shows as bare seconds ("7"); size it
             // as "8:88" so the row's font doesn't jump at 10s and 60s.
             tpl = "8:88";
+        } else if (item >= RacePaceCalc.ITEM_POWER && tpl.length() < 3) {
+            // Power sized as 3 digits before its first reading.
+            tpl = "888";
         }
         var w = dc.getTextWidthInPixels(tpl, font).toFloat();
-        // Heart rate items (the last two ids) also need room for their
-        // zone box.
-        if (item >= RacePaceCalc.ITEM_HEART_RATE) {
+        // Heart rate items also need room for their zone box.
+        if (isHr(item)) {
             var boxW = hrBoxWidth(dc, font);
             if (boxW > w) {
                 w = boxW;
@@ -464,7 +478,11 @@ class RacePaceFieldView extends WatchUi.DataField {
     // heart rate's zone box.
     private function itemHeight(item as Number, font as Graphics.FontType) as Float {
         var a = Graphics.getFontAscent(font);
-        return (item >= RacePaceCalc.ITEM_HEART_RATE) ? a * 1.16 + 4 : a * 0.8;
+        return isHr(item) ? a * 1.16 + 4 : a * 0.8;
+    }
+
+    private function isHr(item as Number) as Boolean {
+        return item == RacePaceCalc.ITEM_HEART_RATE || item == RacePaceCalc.ITEM_AVG_HEART_RATE;
     }
 
     // HR zone box: three digits plus side padding.
@@ -509,8 +527,12 @@ class RacePaceFieldView extends WatchUi.DataField {
         } else if (item == RacePaceCalc.ITEM_ELAPSED) {
             var t = _timerSec;
             return (t == null) ? "--:--" : ((t > 0) ? RacePaceCalc.formatDuration(t) : "0:00");
+        } else if (item == RacePaceCalc.ITEM_POWER) {
+            return RacePaceCalc.formatWhole(_power);
+        } else if (item == RacePaceCalc.ITEM_AVG_POWER) {
+            return RacePaceCalc.formatWhole(_avgPower);
         }
-        return formatHeartRate(itemHr(item));
+        return RacePaceCalc.formatWhole(itemHr(item));
     }
 
     private function itemHr(item as Number) as Number? {
@@ -550,10 +572,6 @@ class RacePaceFieldView extends WatchUi.DataField {
         }
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         dc.drawText(vx, vy, font, itemValue(item), center);
-    }
-
-    private function formatHeartRate(hr as Number?) as String {
-        return (hr != null && hr > 0) ? hr.format("%d") : "--";
     }
 
     // Replaces every digit with "8" (the widest digit in Garmin's number

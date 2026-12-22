@@ -19,6 +19,7 @@ module RacePaceCalc {
     const PROP_BACKGROUND_MODE = "backgroundMode";
     const PROP_ALERTS_ENABLED = "alertsEnabled";
     const PROP_ALERT_THRESHOLD_SEC = "alertBehindThresholdSec";
+    const PROP_LAYOUT = "layout";
 
     enum {
         UNITS_KM = 0,
@@ -44,7 +45,9 @@ module RacePaceCalc {
         ITEM_DISTANCE = 7,
         ITEM_ELAPSED = 8,
         ITEM_HEART_RATE = 9,
-        ITEM_AVG_HEART_RATE = 10
+        ITEM_AVG_HEART_RATE = 10,
+        ITEM_POWER = 11,
+        ITEM_AVG_POWER = 12
     }
 
     // Each item's placement is a phone-settings dropdown (hidden, top
@@ -52,7 +55,36 @@ module RacePaceCalc {
     // Current Pace, p6 Projected Finish, and so on. Short, computed keys
     // rather than a table of descriptive names, because every byte counts
     // on the 32 KB watches (see source-lite/).
-    const ITEM_COUNT = 11;
+    const ITEM_COUNT = 13;
+
+    // Which layout the field uses: a fixed preset, or Custom (the
+    // per-value placement settings above). Presets never write to the
+    // p* properties, so a custom layout is always kept and comes straight
+    // back when Custom is picked again.
+    enum {
+        LAYOUT_RACE = 0,
+        LAYOUT_TRAINING = 1,
+        LAYOUT_POWER = 2,
+        LAYOUT_CUSTOM = 3
+    }
+
+    // Every layout as one number: item i's POS_* value is its base-3
+    // digit i. Compact enough for the 32 KB watches, where a table of
+    // rows doesn't fit. Values in a row keep the usual ITEM_* order.
+    // Indexed by LAYOUT_* (Custom is read from the p* properties):
+    //   Race:     Current / Avg / Ahead-Behind, Projected Finish
+    //               (also the p* defaults, so the layout before layouts existed)
+    //   Training: Current / Distance / HR, Avg / Elapsed
+    //   Power:    Current / Power / Avg Power, Distance / Elapsed / HR
+    // (On full round screens Heart Rate moves to the bottom centre - see
+    // the full view.)
+    const LAYOUT_CODES = [1543, 34999, 765451] as Array<Number>;
+
+    // Storage keys (not Properties, so Garmin Connect never overwrites
+    // them): the custom placement code and layout as of the last check,
+    // see syncLayout().
+    const STORE_PLACEMENTS = "pl";
+    const STORE_LAYOUT = "ly";
 
     enum {
         POS_HIDDEN = 0,
@@ -107,11 +139,14 @@ module RacePaceCalc {
     // they move up and take the whole field, and if nothing is chosen at
     // all Current Pace is shown rather than a blank screen.
     function buildRows() as Array {
+        var layout = getLayout();
+        var code = (layout == LAYOUT_CUSTOM) ? placementCode() : LAYOUT_CODES[layout];
         var top = [] as Array<Number>;
         var bottom = [] as Array<Number>;
         var overflowed = false;
         for (var i = 0; i < ITEM_COUNT; i += 1) {
-            var pos = Properties.getValue("p" + i);
+            var pos = code % 3;
+            code /= 3;
             var row = (pos == POS_TOP) ? top : ((pos == POS_BOTTOM) ? bottom : null);
             if (row == null) {
                 continue;
@@ -132,8 +167,69 @@ module RacePaceCalc {
         return [top, bottom, overflowed];
     }
 
+    function getLayout() as Number {
+        var v = Properties.getValue(PROP_LAYOUT);
+        if (v == null || v < LAYOUT_RACE || v > LAYOUT_CUSTOM) {
+            return LAYOUT_RACE;
+        }
+        return v.toNumber();
+    }
+
+    // Used by the watch's Layout menu. Also records the choice for
+    // syncLayout(), so it isn't mistaken for a phone-side change.
+    (:fullOnly)
+    function setLayout(layout as Number) as Void {
+        Properties.setValue(PROP_LAYOUT, layout);
+        Storage.setValue(STORE_LAYOUT, layout);
+    }
+
+    // The p* placements as one number (see LAYOUT_CODES).
+    function placementCode() as Number {
+        var code = 0;
+        var digit = 1;
+        for (var i = 0; i < ITEM_COUNT; i += 1) {
+            var v = Properties.getValue("p" + i);
+            if (v == POS_TOP || v == POS_BOTTOM) {
+                code += v * digit;
+            }
+            digit *= 3;
+        }
+        return code;
+    }
+
+    // Protects custom layouts. Called when the field first lays itself
+    // out and after every settings change. If the p* placements differ from last time
+    // but the layout setting didn't change, the runner has arranged
+    // values themselves, so the layout switches to Custom to show them.
+    //
+    // The first time this runs there's no saved state, and the
+    // placements are compared with the old defaults. So someone who set
+    // up their own layout before layouts existed is moved to Custom and
+    // sees no change, while everyone else gets the Race preset (which
+    // looks the same as the old default).
+    function syncLayout() as Void {
+        var now = placementCode();
+        var before = Storage.getValue(STORE_PLACEMENTS);
+        if (before == null) {
+            before = LAYOUT_CODES[LAYOUT_RACE];
+        }
+        var layout = getLayout();
+        var layoutBefore = Storage.getValue(STORE_LAYOUT);
+        if ((layoutBefore == null || layoutBefore == layout) && now != before) {
+            layout = LAYOUT_CUSTOM;
+            Properties.setValue(PROP_LAYOUT, layout);
+        }
+        Storage.setValue(STORE_PLACEMENTS, now);
+        Storage.setValue(STORE_LAYOUT, layout);
+    }
+
+    // The Training layout has no race values, so it never shows the race
+    // progress ring. Other layouts follow the setting.
     (:fullOnly)
     function getShowProgressRing() as Boolean {
+        if (getLayout() == LAYOUT_TRAINING) {
+            return false;
+        }
         var v = Properties.getValue(PROP_SHOW_PROGRESS_RING);
         return (v == null) ? true : v;
     }
@@ -396,10 +492,28 @@ module RacePaceCalc {
     // Short on-screen label for each item, indexed by ITEM_* id. Split
     // Pace's label is the unit ("KM"/"MI"), so it's filled in by
     // itemLabel().
-    const ITEM_LABELS = ["CUR", "AVG", "", "TGT", "+/-", "FIN+/-", "FINISH", "DIST", "TIME", "HR", "AVG HR"] as Array<String>;
+    const ITEM_LABELS = ["CUR", "AVG", "", "TGT", "+/-", "FIN+/-", "FINISH", "DIST", "TIME", "HR", "AVG HR", "PWR", "AVG PWR"] as Array<String>;
 
     function itemLabel(item as Number) as String {
         return (item == ITEM_SPLIT) ? unitLabel().toUpper() : ITEM_LABELS[item];
+    }
+
+    // Smoothed power (W): each new 1-second reading blended half-and-half
+    // with the smoothed value so far, which settles over about 3 seconds.
+    // The raw reading jumps around too much to run to. A running blend
+    // rather than an average of the last 3 readings, because keeping
+    // those doesn't fit on the 32 KB watches. Null with no reading (e.g.
+    // a watch with no running power).
+    function smoothPower(smoothed as Number?, reading as Number?) as Number? {
+        if (reading == null || smoothed == null) {
+            return reading;
+        }
+        return (smoothed + reading + 1) / 2;
+    }
+
+    // Whole numbers like heart rate and power, or "--" with no reading.
+    function formatWhole(v as Number?) as String {
+        return (v != null && v > 0) ? v.format("%d") : "--";
     }
 
     // Distance covered as a bare number in the display unit, e.g. "5.23"

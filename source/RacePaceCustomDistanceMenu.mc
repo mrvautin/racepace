@@ -3,7 +3,10 @@ import Toybox.WatchUi;
 
 // Custom distance entry as two rows (Units / Tenths), in the currently
 // configured display unit (km or miles) - same Menu2-of-rows pattern as
-// RacePaceTimeMenu. Converted to meters on accept.
+// RacePaceTimeMenu. Converted to meters on accept. Full screen only: the
+// 32 KB watches use a single whole-number list instead (see
+// RacePaceDistanceMenuDelegate.openCustom()).
+(:fullOnly)
 class RacePaceCustomDistanceMenu extends WatchUi.Menu2 {
     public function initialize() {
         var unitLabel = RacePaceCalc.unitLabel();
@@ -36,6 +39,7 @@ class RacePaceCustomDistanceMenu extends WatchUi.Menu2 {
     }
 }
 
+(:fullOnly)
 class RacePaceCustomDistanceMenuDelegate extends WatchUi.Menu2InputDelegate {
     public function initialize() {
         Menu2InputDelegate.initialize();
