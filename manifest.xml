@@ -60,6 +60,35 @@
             <iq:product id="instinct3amoled45mm"/>
             <iq:product id="instinct3amoled50mm"/>
             <iq:product id="marq2"/>
+            <iq:product id="fenix943mm"/>
+            <iq:product id="fenix947mm"/>
+            <iq:product id="fenix9pro43mm"/>
+            <iq:product id="fenix9pro47mm"/>
+            <iq:product id="fenix9pro51mm"/>
+            <iq:product id="fenix9prosolar47mm"/>
+            <iq:product id="fenix9prosolar51mm"/>
+            <iq:product id="enduro4"/>
+            <iq:product id="fr70"/>
+            <iq:product id="instinctcrossoveramoled"/>
+            <iq:product id="marq3"/>
+            <iq:product id="marq2aviator"/>
+            <iq:product id="d2mach2"/>
+            <iq:product id="d2mach2pro"/>
+            <iq:product id="d2airx10"/>
+            <iq:product id="d2mach1"/>
+            <iq:product id="fenix5plus"/>
+            <iq:product id="fenix5splus"/>
+            <iq:product id="fenix5xplus"/>
+            <iq:product id="fr645m"/>
+            <iq:product id="descentmk343mm"/>
+            <iq:product id="descentmk351mm"/>
+            <iq:product id="descentg2"/>
+            <iq:product id="fr55"/>
+            <iq:product id="venu"/>
+            <iq:product id="venusq"/>
+            <iq:product id="venux1"/>
+            <iq:product id="venusq2"/>
+            <iq:product id="venusq2m"/>
         </iq:products>
         <iq:permissions>
             <iq:uses-permission id="DataFieldAlert"/>
