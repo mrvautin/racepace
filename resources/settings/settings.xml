@@ -23,8 +23,17 @@
             <settingConfig type="numeric" />
         </setting>
 
+        <setting propertyKey="@Properties.layout" title="@Strings.layoutTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.layoutRace</listEntry>
+                <listEntry value="1">@Strings.layoutTraining</listEntry>
+                <listEntry value="2">@Strings.layoutPower</listEntry>
+                <listEntry value="3">@Strings.layoutCustom</listEntry>
+            </settingConfig>
+        </setting>
+
         <!--
-            Placement dropdowns: hidden / top row / bottom row per value.
+            Placement dropdowns, used by the Custom layout: hidden / top row / bottom row per value.
             Max 3 per row - enforced on the watch, since these settings
             screens can't validate across fields.
         -->
@@ -109,6 +118,22 @@
         </setting>
 
         <setting propertyKey="@Properties.p10" title="@Strings.posAvgHeartRateTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.posHidden</listEntry>
+                <listEntry value="1">@Strings.posTop</listEntry>
+                <listEntry value="2">@Strings.posBottom</listEntry>
+            </settingConfig>
+        </setting>
+
+        <setting propertyKey="@Properties.p11" title="@Strings.posPowerTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.posHidden</listEntry>
+                <listEntry value="1">@Strings.posTop</listEntry>
+                <listEntry value="2">@Strings.posBottom</listEntry>
+            </settingConfig>
+        </setting>
+
+        <setting propertyKey="@Properties.p12" title="@Strings.posAvgPowerTitle">
             <settingConfig type="list">
                 <listEntry value="0">@Strings.posHidden</listEntry>
                 <listEntry value="1">@Strings.posTop</listEntry>

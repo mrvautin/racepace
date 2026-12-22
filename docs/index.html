@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RacePace: free goal pace, heart rate and power data field for Garmin</title>
+<meta name="description" content="RacePace is a free Garmin Connect IQ data field. Race to a goal time with live ahead/behind and projected finish, run easy by heart rate, or run to power, all on one screen.">
+<meta property="og:title" content="RacePace: will you hit your goal time?">
+<meta property="og:description" content="Free Garmin data field: live goal pace, ahead/behind, projected finish, heart rate zones and running power on one screen.">
+<meta property="og:image" content="images/hero.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#">RacePace <span class="tag">FREE</span></a>
+  <nav>
+    <a href="#layouts">Layouts</a>
+    <a href="#train">Train with it</a>
+    <a href="#setup">Setup</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>Your goal time, <em>live on your wrist.</em></h1>
+    <p class="lead">RacePace is a free data field for Garmin watches. Tell it your race distance and goal time, and it shows you live whether you're ahead or behind, and the finish time you're on track for. It also shows heart rate and running power, so the same field works for race day, easy runs and power-based training.</p>
+    <p class="cta-row">
+      <a class="cta" href="https://apps.garmin.com/apps/44405c69-eb9b-4489-8685-c635ea78947d">Get it free on the Connect IQ Store</a>
+      <a class="link" href="https://github.com/mrvautin/racepace">Source on GitHub</a>
+    </p>
+  </div>
+  <img class="hero-img" src="images/hero.png" width="1440" height="720" alt="RacePace on a Garmin Forerunner 955: current pace 5:06, average 5:04, 53 seconds ahead of goal pace, and a projected 25:24 finish, with the race progress ring and heart rate zone arc around the edge">
+</section>
+
+<section class="answers">
+  <h2>The two questions every racer asks</h2>
+  <div class="answers-grid">
+    <div class="card">
+      <h3>"Am I on pace?"</h3>
+      <p><strong>Ahead/Behind</strong> compares the pace you're running right now with the pace your goal needs. Green and an up arrow means ahead, red and a down arrow means behind. Under a minute it shows just the seconds, so there's less to read mid-stride.</p>
+    </div>
+    <div class="card">
+      <h3>"What time will I finish?"</h3>
+      <p><strong>Projected Finish</strong> takes the distance and time you've done so far, plus your current pace for the rest, and gives you a finish time. <strong>Finish +/-</strong> shows how far that is from your goal.</p>
+    </div>
+    <figure>
+      <img src="images/ahead-target.png" width="778" height="1082" loading="lazy" alt="RacePace showing 1:01 ahead of goal pace in green, a projected 24:53 finish and distance covered">
+      <figcaption>Ahead of goal: green numbers with an up arrow. Behind goal, they turn red.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="layouts">
+  <h2>One field, three ways to run</h2>
+  <p class="section-lead">Pick a layout in the RacePace settings on your phone or watch, or build your own with <strong>Custom</strong>. Your custom layout is kept while you use a preset, so you can switch back any time. On round watches, heart rate sits on its own at the bottom of the screen in its zone colour.</p>
+  <div class="three">
+    <div class="card layout">
+      <img class="layout-shot" src="images/race-layout.png" width="778" height="1086" loading="lazy" alt="Race layout: current pace 5:06, average 5:04, 53 seconds ahead, projected finish 25:24">
+      <h3>Race</h3>
+      <p class="rows"><span>Current · Average · Ahead/Behind</span><span>Projected Finish</span></p>
+      <p>For goal races and race-pace sessions. Everything you need to hold your goal pace, plus the race progress ring around the edge of the screen.</p>
+    </div>
+    <div class="card layout">
+      <img class="layout-shot" src="images/training-layout.png" width="778" height="1084" loading="lazy" alt="Training layout: current pace 4:46, distance 0.28, average 4:29, time 1:15, heart rate 139 at the bottom">
+      <h3>Training</h3>
+      <p class="rows"><span>Current · Distance</span><span>Average · Elapsed Time</span></p>
+      <p>For easy, long and recovery runs. Heart rate in its zone colour sits at the bottom of the screen with the zone arc around it, and the race goal is off the screen.</p>
+    </div>
+    <div class="card layout">
+      <img class="layout-shot" src="images/power-layout.png" width="774" height="1082" loading="lazy" alt="Power layout: current pace 4:08, power 318, average power 331, distance 0.37, time 1:39, heart rate 139 at the bottom">
+      <h3>Power</h3>
+      <p class="rows"><span>Current · Power · Avg Power</span><span>Distance · Elapsed Time</span></p>
+      <p>For running to watts. Power smoothed over a few seconds so it's steady enough to follow, with pace and heart rate for context.</p>
+    </div>
+  </div>
+</section>
+
+<section id="train">
+  <h2>How to train better with it</h2>
+  <p class="section-lead">These are general guidelines that suit most runners. If you have a coach or a training plan, follow that first and use RacePace to carry it out.</p>
+
+  <article class="guide">
+    <h3>Race day: run even, not hopeful</h3>
+    <ol>
+      <li><strong>Set it up the night before.</strong> Enter the distance and goal time on the watch or phone and choose the <strong>Race</strong> layout. RacePace works out your target pace per km or mile.</li>
+      <li><strong>Ignore the first few hundred metres.</strong> GPS needs a little distance to settle, and start-line crowds make early pace meaningless. Current Pace smooths over 100 m by default.</li>
+      <li><strong>Steer by Ahead/Behind.</strong> Small numbers either side of zero mean you're on plan. A big green number early on usually means you're spending energy you'll need later, so ease back.</li>
+      <li><strong>Check Projected Finish when it gets hard.</strong> It answers "can I still make it?" at a glance. If it drifts past your goal, decide calmly whether to push or to settle for a strong finish.</li>
+      <li><strong>Optional: turn on Pace Alerts.</strong> The watch vibrates if you've been behind pace for 15, 30 or 60 seconds, and again when you're back on pace.</li>
+    </ol>
+  </article>
+
+  <article class="guide">
+    <h3>Easy runs: let heart rate set the pace</h3>
+    <div>
+      <div>
+        <p>Many runners do their easy runs too hard. Easy days are meant to build aerobic fitness while leaving you fresh for the hard sessions, and pace is a poor guide to that: heat, hills, sleep and tiredness all change how hard a given pace feels.</p>
+        <ul>
+          <li>Choose the <strong>Training</strong> layout. Your heart rate sits at the bottom of the screen in its Garmin zone colour, inside the zone arc that shows where you are across all five zones.</li>
+          <li>For a typical easy run, keep it in the <strong>blue zone (zone 2)</strong> and let the pace be whatever it is that day.</li>
+          <li>Heart rate lags behind effort by a minute or so, so after a hill or a surge give it time to settle before reacting.</li>
+          <li>Your zones come from your Garmin user profile, so check they're up to date.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="guide">
+    <h3>Running to power: even effort on any course</h3>
+    <p>Running power estimates how hard you're working right now, in watts. Unlike pace it accounts for hills, and unlike heart rate it responds immediately, so it's useful when pace and heart rate mislead you:</p>
+    <ul>
+      <li><strong>Hilly courses.</strong> Holding steady power means slowing on the climbs and speeding up on the descents, which spends your energy evenly instead of blowing up on the first hill.</li>
+      <li><strong>Intervals.</strong> Power reaches your target effort within seconds, while heart rate is still climbing.</li>
+      <li><strong>Learn your numbers first.</strong> Run with the <strong>Power</strong> layout for a few weeks and note what your easy runs, tempo efforts and races look like in watts. Those become your targets.</li>
+    </ul>
+    <p class="note">Power needs a watch that measures running power (most recent Forerunner, fēnix, epix and Enduro models) or a compatible power sensor. Without one, power shows <code>--</code>.</p>
+  </article>
+
+  <article class="guide">
+    <h3>Pace, heart rate or power?</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Pace</th><th>Heart rate</th><th>Power</th></tr></thead>
+        <tbody>
+          <tr><th>Best for</th><td>Hitting a goal time on a flat course</td><td>Keeping easy runs easy</td><td>Even effort on hills and in intervals</td></tr>
+          <tr><th>Reacts</th><td>After a short distance (GPS smoothing)</td><td>Slowly, a minute or so behind effort</td><td>Within seconds</td></tr>
+          <tr><th>Thrown off by</th><td>Hills, wind, GPS under trees or buildings</td><td>Heat, caffeine, tiredness, illness</td><td>Little; it needs a supported watch or sensor</td></tr>
+          <tr><th>RacePace layout</th><td>Race</td><td>Training</td><td>Power</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+
+<section id="setup">
+  <h2>Set up in three steps</h2>
+  <div class="three steps">
+    <div class="card">
+      <span class="num">1</span>
+      <h3>Install</h3>
+      <p>Get RacePace free from the <a href="https://apps.garmin.com/apps/44405c69-eb9b-4489-8685-c635ea78947d">Connect IQ Store</a>, in the Connect IQ app or Garmin Express.</p>
+    </div>
+    <div class="card">
+      <span class="num">2</span>
+      <h3>Add it to a run</h3>
+      <p>Start a Run activity, hold <strong>MENU</strong> on a data screen, choose <strong>Edit Layout</strong>, pick the <strong>1-field</strong> layout, and select RacePace.</p>
+    </div>
+    <div class="card">
+      <span class="num">3</span>
+      <h3>Set your goal</h3>
+      <p>In the activity's Settings → Connect IQ Fields → RacePace, press <strong>MENU</strong> and set race distance, finish time, units and layout. Or do it all from your phone.</p>
+    </div>
+  </div>
+  <figure class="settings-shot">
+    <div class="settings-pair">
+      <img src="images/settings-screen.png" width="450" height="627" loading="lazy" alt="RacePace settings menu on the watch showing Race Distance (5.00 km) and Finish Time">
+      <img src="images/settings-screen2.png" width="782" height="1082" loading="lazy" alt="RacePace settings menu scrolled down, showing Units (Kilometers), Layout (Power) and Pace Alerts (Off)">
+    </div>
+    <figcaption>RacePace's settings on the watch, including the layout. No phone needed.</figcaption>
+  </figure>
+</section>
+
+<section id="fields">
+  <h2>Everything it can show</h2>
+  <p class="section-lead">Up to six values at once, three per row. Hide a value and the rest grow to fill the space.</p>
+  <dl class="fields">
+    <div><dt>Current Pace</dt><dd>Your real-time pace, smoothed over 50, 100 or 200 m.</dd></div>
+    <div><dt>Average Pace</dt><dd>Your average pace across the whole run.</dd></div>
+    <div><dt>Km/Mi Split Pace</dt><dd>Live pace for the km or mile you're in.</dd></div>
+    <div><dt>Target Pace</dt><dd>The pace your goal time needs.</dd></div>
+    <div><dt>Ahead/Behind</dt><dd>How far ahead of or behind target pace you are, right now.</dd></div>
+    <div><dt>Finish +/-</dt><dd>How far your projected finish is from your goal.</dd></div>
+    <div><dt>Projected Finish</dt><dd>Your finish time at your current pace.</dd></div>
+    <div><dt>Distance</dt><dd>How far you've run.</dd></div>
+    <div><dt>Elapsed Time</dt><dd>Your activity timer.</dd></div>
+    <div><dt>Heart Rate</dt><dd>Current heart rate, coloured by zone.</dd></div>
+    <div><dt>Average Heart Rate</dt><dd>Whole-run average, coloured by zone.</dd></div>
+    <div><dt>Power</dt><dd>Running power in watts, smoothed over a few seconds.</dd></div>
+    <div><dt>Average Power</dt><dd>Whole-run average power.</dd></div>
+  </dl>
+
+  <h3 class="sub">Placing values</h3>
+  <p>In a Custom layout, each value is set to <strong>Hidden</strong>, <strong>Top row</strong> or <strong>Bottom row</strong> from Garmin Connect on your phone. Values in a row appear left to right in the order listed above. If you put more than three in a row, the first three show and the watch reminds you with a "Max 3 values per row" alert. If you only use the bottom row, it moves up and fills the screen, and if everything is hidden, Current Pace comes back so the screen is never blank.</p>
+  <p>Ahead/Behind and Finish +/- show just the seconds, such as <code>7</code>, while you're within a minute. The line between the rows turns green when you're on track to beat your goal and red when you're not.</p>
+
+  <h3 class="sub">More settings</h3>
+  <dl class="fields">
+    <div><dt>Pace Smoothing</dt><dd>How far Current Pace is averaged over: 50 m reacts faster but jumps around more, 200 m is steadier but slower to catch real changes. The default is 100 m. Set from your phone.</dd></div>
+    <div><dt>Race Progress Ring</dt><dd>Fills around the edge as you cover the race distance, green if you're on track and red if not, with a dot where goal pace would have you right now. On by default.</dd></div>
+    <div><dt>Heart Rate Zone Arc</dt><dd>Your five zones around the bottom of the screen, with your current zone drawn thicker and a bar at your heart rate. On by default, on round screens.</dd></div>
+    <div><dt>Pace Alerts</dt><dd>Off by default. When on, the watch vibrates once you've been behind goal pace for 15, 30 or 60 seconds (set from your phone), repeats every minute for up to 5 minutes, and gives one "back on pace" alert when you catch up.</dd></div>
+  </dl>
+</section>
+
+<section id="faq">
+  <h2>FAQ</h2>
+  <details>
+    <summary>Is it really free?</summary>
+    <p>Yes. RacePace is free on the Connect IQ Store and open source under the MIT License.</p>
+  </details>
+  <details>
+    <summary>Does it work for marathons and half marathons?</summary>
+    <p>Yes. 5K, 10K, half marathon and marathon are built-in presets, and you can enter any custom distance, such as 15K, 30K or a 50K ultra.</p>
+  </details>
+  <details>
+    <summary>Can I use miles?</summary>
+    <p>Yes. Choose kilometres or miles in settings; all paces show as min/km or min/mile.</p>
+  </details>
+  <details>
+    <summary>Do I need my phone to set it up?</summary>
+    <p>No. Race distance, goal time, units, layout and pace alerts can all be set on the watch. A few display options, such as which values show in a Custom layout, are set from Garmin Connect Mobile or Garmin Express.</p>
+  </details>
+  <details>
+    <summary>How is it different from Garmin's PacePro or Virtual Partner?</summary>
+    <p>PacePro needs a pace plan built for a course, and Virtual Partner shows you against a single pace. RacePace only needs your race distance and goal time, and puts your live ahead/behind, projected finish and pace on one screen. Garmin's Race Predictor estimates from your fitness, not from the run you're doing. You can still use PacePro or Virtual Partner on other data screens alongside RacePace.</p>
+  </details>
+  <details>
+    <summary>Will it vibrate if I fall behind?</summary>
+    <p>Yes, if you turn on <strong>Pace Alerts</strong> in the watch or phone settings. It nudges you a few times rather than nagging: once you're behind for the time you choose, then every minute for up to 5 minutes, then a single alert when you're back on pace.</p>
+  </details>
+  <details>
+    <summary>Does it work on the treadmill or trails?</summary>
+    <p>It works on any running activity. Pace comes from your watch's speed and distance, so accuracy depends on GPS outdoors, or on your foot pod or wrist calibration indoors.</p>
+  </details>
+  <details>
+    <summary>Is it a watch face or an app?</summary>
+    <p>Neither. It's a Connect IQ <strong>data field</strong>: you add it to a data screen inside a run activity.</p>
+  </details>
+  <details>
+    <summary>Why are some options missing on my older watch?</summary>
+    <p>The vívoactive 4 / 4S, Forerunner 245, fēnix 6 / 6S and Enduro give data fields much less memory. On those, the heart rate zone arc isn't available, a custom race distance set on the watch is a whole number of km or miles (set tenths from your phone), and the layout is chosen from your phone.</p>
+  </details>
+</section>
+
+<section id="devices">
+  <h2>Compatible watches</h2>
+  <ul class="devices">
+    <li><strong>Forerunner:</strong> 165 / 165 Music, 170 / 170 Music, 245 / 245 Music, 255 / 255 Music / 255S / 255S Music, 265 / 265S, 570, 745, 945 / 945 LTE, 955, 965, 970</li>
+    <li><strong>fēnix:</strong> 6 / 6S / 6 Pro / 6S Pro / 6X Pro, 7 / 7S / 7X, 7 Pro / 7S Pro / 7X Pro, 8, 8 Solar, 8 Pro, E</li>
+    <li><strong>epix:</strong> epix (Gen 2), epix Pro (Gen 2)</li>
+    <li><strong>Enduro:</strong> Enduro, Enduro 2, Enduro 3</li>
+    <li><strong>Venu:</strong> 2 / 2S / 2 Plus, 3 / 3S, 4</li>
+    <li><strong>vívoactive:</strong> 4 / 4S, 5, 6</li>
+    <li><strong>Instinct:</strong> Instinct 3 AMOLED</li>
+    <li><strong>Also:</strong> MARQ (Gen 2), quatix 6 / 7 / 8, tactix 7 / 8 / Delta, D2 Mach 1 Pro / Air X15</li>
+  </ul>
+  <p>Watch not listed? <a href="https://github.com/mrvautin/racepace/issues">Ask for it on GitHub</a>.</p>
+</section>
+
+<section class="final">
+  <h2>Run your next race with a plan you can see</h2>
+  <a class="cta" href="https://apps.garmin.com/apps/44405c69-eb9b-4489-8685-c635ea78947d">Get RacePace free</a>
+</section>
+
+</main>
+
+<footer>
+  <p>RacePace is free and open source under the <a href="https://github.com/mrvautin/racepace/blob/main/LICENSE">MIT License</a>. Not affiliated with Garmin.</p>
+</footer>
+
+</body>
+</html>

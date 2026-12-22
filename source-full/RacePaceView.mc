@@ -30,6 +30,11 @@ class RacePaceFieldView extends WatchUi.DataField {
         Graphics.FONT_XTINY
     ] as Array<Graphics.FontType>;
 
+    // Bottom-centre value: font, and the space between its label and
+    // value.
+    private const FOOTER_FONT = Graphics.FONT_SMALL;
+    private const FOOTER_GAP = 6.0;
+
     private var _currentPaceSec as Float = 0.0;
     private var _averagePaceSec as Float = 0.0;
     private var _targetPaceSec as Float = 0.0;
@@ -46,6 +51,17 @@ class RacePaceFieldView extends WatchUi.DataField {
     private var _bottom as Array<Number> = [] as Array<Number>;
     private var _layoutVersion as Number = -1;
     private var _finishDeltaShown as Boolean = false;
+    // Per frame: the rows as drawn, and the value at the bottom centre
+    // (or null). When the field fills a round screen, Heart Rate is
+    // taken out of its row and shown at the bottom centre in its zone
+    // colour, under the zone arc, instead of crowding a row.
+    private var _rowsTop as Array<Number> = [] as Array<Number>;
+    private var _rowsBottom as Array<Number> = [] as Array<Number>;
+    private var _footerItem as Number?;
+    // Bottom-centre value's centre, and how far down the bottom row may
+    // reach, as distances below the screen centre. Set by layoutFooter().
+    private var _footerY as Float = 0.0;
+    private var _bottomLimit as Float = 0.0;
     // Set when the settings put more than MAX_PER_ROW values in a row;
     // the warning alert is shown from compute() and this is cleared.
     private var _layoutWarnPending as Boolean = false;
@@ -55,6 +71,11 @@ class RacePaceFieldView extends WatchUi.DataField {
     // the user profile, not mid-activity.
     private var _heartRate as Number?;
     private var _avgHeartRate as Number?;
+
+    // Power (W), smoothed (see RacePaceCalc.smoothPower()), and Garmin's
+    // activity average. Null on watches without running power.
+    private var _power as Number?;
+    private var _avgPower as Number?;
 
     // Progress ring: fraction of the race distance covered, and where
     // goal pace would have you by now (elapsed time / goal time). Both
@@ -118,6 +139,12 @@ class RacePaceFieldView extends WatchUi.DataField {
         _heartRate = info.currentHeartRate;
         // Garmin's own whole-activity average (excludes paused time).
         _avgHeartRate = info.averageHeartRate;
+        // Watches with no power support (e.g. FR245, vivoactive 4) don't
+        // have these fields at all, and reading them would crash.
+        if (info has :currentPower) {
+            _power = RacePaceCalc.smoothPower(_power, info.currentPower);
+            _avgPower = info.averagePower;
+        }
         if (!_hrZonesLoaded) {
             _hrZonesLoaded = true;
             _hrZones = loadHeartRateZones();
@@ -207,6 +234,9 @@ class RacePaceFieldView extends WatchUi.DataField {
             return;
         }
         _layoutVersion = RacePaceCalc.settingsVersion;
+        // Here rather than in the app's onStart(), where reading
+        // properties fails on older watches.
+        RacePaceCalc.syncLayout();
         var rows = RacePaceCalc.buildRows();
         _top = rows[0] as Array<Number>;
         _bottom = rows[1] as Array<Number>;
@@ -381,16 +411,82 @@ class RacePaceFieldView extends WatchUi.DataField {
 
         refreshLayout();
 
+        splitHeartRate();
+        _bottomLimit = _h / 2.0 * 0.99;
+        if (_footerItem != null) {
+            layoutFooter(dc, _footerItem);
+        }
+
         // Drawing is split into separate functions because Monkey C
         // data fields get a small stack: one big function holding every
         // local overflowed as soon as it called a helper.
-        if (_bottom.size() > 0) {
+        if (_rowsBottom.size() > 0) {
             drawTwoRows(dc);
         } else {
-            // A single row gets the whole field to grow into.
-            _topBandBottom = _oy + _h;
+            // A single row gets the field to grow into, down to the
+            // bottom-centre value if there is one.
+            _topBandBottom = _oy + _h / 2.0 + _bottomLimit;
             drawTopRow(dc);
         }
+        if (_footerItem != null) {
+            drawFooter(dc, _footerItem);
+        }
+    }
+
+    // Sets _rowsTop, _rowsBottom and _footerItem for this frame: Heart
+    // Rate moves from its row to the bottom centre when the field fills
+    // a round screen, unless it's the only value placed.
+    private function splitHeartRate() as Void {
+        _rowsTop = _top;
+        _rowsBottom = _bottom;
+        _footerItem = null;
+        var hr = RacePaceCalc.ITEM_HEART_RATE;
+        var inTop = _top.indexOf(hr) >= 0;
+        if (!_isRound || !(inTop || _bottom.indexOf(hr) >= 0) || (_top.size() + _bottom.size() == 1)) {
+            return;
+        }
+        _footerItem = hr;
+        if (inTop) {
+            _rowsTop = _top.slice(0, null);
+            _rowsTop.remove(hr);
+            if (_rowsTop.size() == 0) {
+                // The bottom row moves up rather than leave the top empty.
+                _rowsTop = _bottom;
+                _rowsBottom = [] as Array<Number>;
+            }
+        } else {
+            _rowsBottom = _bottom.slice(0, null);
+            _rowsBottom.remove(hr);
+        }
+    }
+
+    // Bottom-centre value: one line of small label and value, as low as
+    // the round screen still has room for it. Sets _footerY and pulls
+    // _bottomLimit up so the bottom row stays clear of it.
+    private function layoutFooter(dc as Dc, item as Number) as Void {
+        var cell = buildCell(item, false);
+        var h = boxHeight(FOOTER_FONT);
+        var need = footerWidth(dc, cell) * 1.1;
+        var y = _h / 2.0 - h / 2.0;
+        while (y > _h * 0.25 && chordWidth(y + h / 2.0) < need) {
+            y -= 2.0;
+        }
+        _footerY = y;
+        _bottomLimit = y - h / 2.0 - _h * 0.025;
+    }
+
+    private function footerWidth(dc as Dc, cell as Array) as Float {
+        return labelWidth(dc, cell, Graphics.FONT_XTINY) + FOOTER_GAP + cellWidth(dc, cell, FOOTER_FONT);
+    }
+
+    private function drawFooter(dc as Dc, item as Number) as Void {
+        var cell = buildCell(item, false);
+        var labelW = labelWidth(dc, cell, Graphics.FONT_XTINY);
+        var valueW = cellWidth(dc, cell, FOOTER_FONT);
+        var left = _ox + _w / 2.0 - (labelW + FOOTER_GAP + valueW) / 2.0;
+        var y = _oy + _h / 2.0 + _footerY;
+        drawLabel(dc, left + labelW / 2.0, y, Graphics.FONT_XTINY, cell[0] as String, cell[3] as Number, cell[2] as Number);
+        drawValue(dc, cell, left + labelW + FOOTER_GAP + valueW / 2.0, y, FOOTER_FONT, valueBoxSize(dc, FOOTER_FONT, "888"));
     }
 
     // Two rows, mirrored around a centre divider: each row's values sit
@@ -406,15 +502,15 @@ class RacePaceFieldView extends WatchUi.DataField {
     // rows are spread apart as far as that font still fits, to use the
     // height rather than huddle around the divider.
     private function drawTwoRows(dc as Dc) as Void {
-        var top = buildCells(_top);
-        var bottom = buildCells(_bottom);
+        var top = buildCells(_rowsTop);
+        var bottom = buildCells(_rowsBottom);
         var maxCols = (top.size() > bottom.size()) ? top.size() : bottom.size();
         var labelFont = (maxCols <= 2) ? Graphics.FONT_TINY : Graphics.FONT_XTINY;
 
         // Font and spacing only change when the shape of what's shown
         // does (templates, arrows), so they're cached between frames
         // instead of re-measuring everything every second.
-        var key = cellsKey(top) + "|" + cellsKey(bottom) + "|" + _w;
+        var key = cellsKey(top) + "|" + cellsKey(bottom) + "|" + _w + "|" + _bottomLimit;
         if (!key.equals(_twoRowKey)) {
             _twoRowKey = key;
             fitTwoRows(dc, top, bottom, labelFont);
@@ -435,8 +531,8 @@ class RacePaceFieldView extends WatchUi.DataField {
         dc.setColor(divColor, Graphics.COLOR_TRANSPARENT);
         dc.fillRoundedRectangle(_ox + _w * 0.22, cy - divH / 2, _w * 0.56, divH, divH / 2);
 
-        drawHalfRow(dc, top, VALUE_FONTS[_twoRowFonts[0]], labelFont, -1);
-        drawHalfRow(dc, bottom, VALUE_FONTS[_twoRowFonts[1]], labelFont, 1);
+        drawHalfRow(dc, top, VALUE_FONTS[_twoRowFonts[0]], labelFont, -1, _h / 2.0 * 0.99);
+        drawHalfRow(dc, bottom, VALUE_FONTS[_twoRowFonts[1]], labelFont, 1, _bottomLimit);
     }
 
     // Picks each row's font (largest that fits; the smaller of the two
@@ -445,8 +541,9 @@ class RacePaceFieldView extends WatchUi.DataField {
     // and _twoRowGap.
     private function fitTwoRows(dc as Dc, top as Array<Array>, bottom as Array<Array>, labelFont as Graphics.FontType) as Void {
         var minGap = _h * 0.025;
-        var topFont = fitHalfRowFont(dc, top, labelFont, minGap);
-        var bottomFont = fitHalfRowFont(dc, bottom, labelFont, minGap);
+        var topLimit = _h / 2.0 * 0.99;
+        var topFont = fitHalfRowFont(dc, top, labelFont, minGap, topLimit);
+        var bottomFont = fitHalfRowFont(dc, bottom, labelFont, minGap, _bottomLimit);
         if (top.size() == bottom.size()) {
             // VALUE_FONTS is largest-first: the larger index is the
             // smaller font.
@@ -462,18 +559,18 @@ class RacePaceFieldView extends WatchUi.DataField {
         var maxGap = _h * 0.10;
         var step = 2.0;
         while (gap + step <= maxGap
-                && halfRowLayout(dc, top, VALUE_FONTS[topFont], labelFont, gap + step) != null
-                && halfRowLayout(dc, bottom, VALUE_FONTS[bottomFont], labelFont, gap + step) != null) {
+                && halfRowLayout(dc, top, VALUE_FONTS[topFont], labelFont, gap + step, topLimit) != null
+                && halfRowLayout(dc, bottom, VALUE_FONTS[bottomFont], labelFont, gap + step, _bottomLimit) != null) {
             gap += step;
         }
         _twoRowGap = gap;
     }
 
     // Index into VALUE_FONTS of the largest font a half-row fits at.
-    private function fitHalfRowFont(dc as Dc, cells as Array<Array>, labelFont as Graphics.FontType, gap as Float) as Number {
+    private function fitHalfRowFont(dc as Dc, cells as Array<Array>, labelFont as Graphics.FontType, gap as Float, limit as Float) as Number {
         var last = VALUE_FONTS.size() - 1;
         for (var f = 0; f < last; f += 1) {
-            if (halfRowLayout(dc, cells, VALUE_FONTS[f], labelFont, gap) != null) {
+            if (halfRowLayout(dc, cells, VALUE_FONTS[f], labelFont, gap, limit) != null) {
                 return f;
             }
         }
@@ -481,16 +578,25 @@ class RacePaceFieldView extends WatchUi.DataField {
     }
 
     // Lays out one half-row at a value font and divider gap, or returns
-    // null if it doesn't fit. Distances are from the screen centre:
+    // null if it doesn't fit within `limit` of the centre line. Distances
+    // are from the screen centre:
     // [column x offsets, value centre y, label centre y, label half-width
     // available].
-    private function halfRowLayout(dc as Dc, cells as Array<Array>, font as Graphics.FontType, labelFont as Graphics.FontType, gap as Float) as Array? {
+    private function halfRowLayout(dc as Dc, cells as Array<Array>, font as Graphics.FontType, labelFont as Graphics.FontType, gap as Float, limit as Float) as Array? {
         var n = cells.size();
         var widths = new [n] as Array<Float>;
+        var labelWs = new [n] as Array<Float>;
         var rowH = 0.0;
         var sum = 0.0;
         for (var c = 0; c < n; c += 1) {
+            // A column is as wide as its value or its label, whichever is
+            // wider, so a long label like "AVG PWR" never runs into the
+            // next one.
             widths[c] = cellWidth(dc, cells[c], font);
+            labelWs[c] = labelWidth(dc, cells[c], labelFont);
+            if (labelWs[c] > widths[c]) {
+                widths[c] = labelWs[c];
+            }
             sum += widths[c];
             var ch = cellHeight(cells[c], font);
             if (ch > rowH) {
@@ -514,7 +620,7 @@ class RacePaceFieldView extends WatchUi.DataField {
         var labelH = Graphics.getFontAscent(labelFont) * 0.8;
         var labelY = gap + rowH + gap * 0.6 + labelH / 2.0;
         var labelEdge = labelY + labelH / 2.0;
-        if (labelEdge > _h / 2.0 * 0.99) {
+        if (labelEdge > limit) {
             return null;
         }
         var labelHalf = chordWidth(labelEdge) / 2.0;
@@ -523,13 +629,14 @@ class RacePaceFieldView extends WatchUi.DataField {
         var spare = slack / (n + 1);
         var xs = new [n] as Array<Float>;
         var x = -usable / 2.0 + spare;
-        var labelsW = 0.0;
         for (var c = 0; c < n; c += 1) {
             xs[c] = x + widths[c] / 2.0;
             x += widths[c] + colGap + spare;
-            labelsW += labelWidth(dc, cells[c], labelFont) + 4;
         }
-        if (labelsW > labelHalf * 2.0) {
+        // Labels sit further out, where the circle is narrower: the outer
+        // ones must still fit there centred over their values, or the
+        // row needs a smaller font.
+        if (xs[0] - labelWs[0] / 2.0 < -labelHalf || xs[n - 1] + labelWs[n - 1] / 2.0 > labelHalf) {
             return null;
         }
         return [xs, valueY, labelY, labelHalf];
@@ -537,12 +644,12 @@ class RacePaceFieldView extends WatchUi.DataField {
 
     // Draws one half of a two-row layout: dir -1 = top (labels above
     // values), 1 = bottom (labels below values).
-    private function drawHalfRow(dc as Dc, cells as Array<Array>, font as Graphics.FontType, labelFont as Graphics.FontType, dir as Number) as Void {
-        var layout = halfRowLayout(dc, cells, font, labelFont, _twoRowGap);
+    private function drawHalfRow(dc as Dc, cells as Array<Array>, font as Graphics.FontType, labelFont as Graphics.FontType, dir as Number, limit as Float) as Void {
+        var layout = halfRowLayout(dc, cells, font, labelFont, _twoRowGap, limit);
         if (layout == null) {
             // Smallest font still didn't fit (very small field): fall
             // back to a minimal gap rather than drawing nothing.
-            layout = halfRowLayout(dc, cells, font, labelFont, _h * 0.01);
+            layout = halfRowLayout(dc, cells, font, labelFont, _h * 0.01, limit);
             if (layout == null) {
                 return;
             }
@@ -690,10 +797,14 @@ class RacePaceFieldView extends WatchUi.DataField {
             }
         } else if (item == RacePaceCalc.ITEM_HEART_RATE) {
             hr = _heartRate;
-            value = formatHeartRate(hr);
-        } else {
+            value = RacePaceCalc.formatWhole(hr);
+        } else if (item == RacePaceCalc.ITEM_AVG_HEART_RATE) {
             hr = _avgHeartRate;
-            value = formatHeartRate(hr);
+            value = RacePaceCalc.formatWhole(hr);
+        } else if (item == RacePaceCalc.ITEM_POWER) {
+            value = RacePaceCalc.formatWhole(_power);
+        } else {
+            value = RacePaceCalc.formatWhole(_avgPower);
         }
 
         if (dir != 0) {
@@ -707,6 +818,10 @@ class RacePaceFieldView extends WatchUi.DataField {
             // Under a minute a delta shows as bare seconds ("7"); size it
             // as "8:88" so the row's font doesn't jump at 10s and 60s.
             template = "8:88";
+        } else if (item >= RacePaceCalc.ITEM_POWER && template.length() < 3) {
+            // Size power as 3 digits before the first reading ("--"),
+            // so the font doesn't shrink when it arrives.
+            template = "888";
         }
         if (boxed) {
             // Box padding: one extra digit's width. Added whether or not
@@ -805,7 +920,7 @@ class RacePaceFieldView extends WatchUi.DataField {
         var oy = _oy;
         var w = _w;
         var h = _h;
-        var cells = buildCells(_top);
+        var cells = buildCells(_rowsTop);
         var colCount = cells.size();
 
         var topBandBottom = _topBandBottom;
@@ -1084,10 +1199,6 @@ class RacePaceFieldView extends WatchUi.DataField {
             padY = 4;
         }
         return digitHeight(font) + padY * 2;
-    }
-
-    private function formatHeartRate(hr as Number?) as String {
-        return (hr != null && hr > 0) ? hr.format("%d") : "--";
     }
 
     // Replaces every digit with "8" (the widest digit in Garmin's number
