@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!--
+  Source for the 500 x 500 store cover image: the Race layout on the #EBEBEB
+  background used for the screenshots. Render with headless Chrome at 500 x 500, like hero.html.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 500px; height: 500px; overflow: hidden; }
+  body {
+    position: relative;
+    background: #ebebeb;
+  }
+  .edge {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 8px;
+    background: linear-gradient(90deg, #d42f2f, #ff6a1a 55%, #ff9a1a);
+  }
+  .watch { position: absolute; left: 50%; top: 50%; width: 430px; transform: translate(-50%, -50.6%); }
+</style>
+</head>
+<body>
+  <img class="watch" src="watch-race.png" alt="">
+  <div class="edge"></div>
+</body>
+</html>
