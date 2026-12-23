@@ -36,8 +36,9 @@
 
         <!--
             Where each value shows: 0 = hidden, 1 = top row, 2 = bottom
-            row. Heart Rate in either row is drawn at the bottom centre
-            instead when the field fills a round screen. Garmin
+            row. When the field fills a round screen with the heart rate zone
+            arc on, Heart Rate is drawn at the bottom centre instead, and shown
+            there even if it isn't placed. Garmin
             Connect Mobile/Express only - not exposed on-device, since the
             watch's own settings menu is for race parameters, not layout. Each row holds at most 3 values;
             extras are dropped in a fixed order and the watch shows a
@@ -70,7 +71,8 @@
 
         <!--
             Heart rate zone arc around the bottom half of the screen, with
-            a marker at your current heart rate. When on, the progress
+            a marker at your current heart rate, and the heart rate itself
+            at the bottom centre. When on, the progress
             ring shrinks to the top half to make room. Full round screens
             only (not the 32 KB lite watches). On by default.
         -->

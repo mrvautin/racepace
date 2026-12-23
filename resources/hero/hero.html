@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!--
+  Source for resources/images/hero.png (1440 x 720). To regenerate after a
+  new Race screenshot: cut the watch out of resources/images/race-layout.png
+  into watch-race.png (grey background made transparent), then render this
+  page with headless Chrome at 1440 x 720 (see DEVELOPMENT.md).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1440px; height: 720px; overflow: hidden; }
+  body {
+    position: relative;
+    background:
+      radial-gradient(ellipse 520px 420px at 900px 360px, rgba(255, 106, 26, 0.16), transparent 70%),
+      radial-gradient(ellipse 700px 500px at 260px 380px, rgba(120, 40, 10, 0.22), transparent 70%),
+      #0d0b0a;
+    font-family: "Avenir Next", Avenir, -apple-system, sans-serif;
+    color: #f4efe9;
+  }
+  .edge {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 10px;
+    background: linear-gradient(180deg, #d42f2f, #ff6a1a 55%, #ff9a1a);
+  }
+  .text { position: absolute; left: 88px; top: 200px; width: 500px; }
+  .brand { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; }
+  .brand img { width: 60px; height: 60px; }
+  .brand .name { font-size: 36px; font-weight: 700; letter-spacing: -0.01em; }
+  .brand .free {
+    font-size: 15px; font-weight: 800; letter-spacing: 0.12em;
+    background: #ffc93c; color: #1a1206; border-radius: 7px; padding: 4px 11px 3px;
+  }
+  h1 {
+    margin: 0 0 22px; font-size: 64px; line-height: 1.0; font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+  h1 em { font-style: normal; color: #ff6a1a; }
+  .sub { font-size: 23px; line-height: 1.45; color: #d9d2ca; font-weight: 500; margin: 0; }
+  .watch { position: absolute; left: 575px; top: -124px; width: 649px; }
+  .callout { position: absolute; left: 0; width: 1440px; height: 0; }
+  .callout .dot {
+    position: absolute; width: 14px; height: 14px; border-radius: 50%;
+    background: #ff6a1a; box-shadow: 0 0 0 4px rgba(255, 106, 26, 0.25); transform: translate(-50%, -50%);
+  }
+  .callout .line { position: absolute; height: 2px; background: #ff6a1a; transform: translateY(-50%); }
+  .callout .label { position: absolute; left: 1246px; transform: translateY(-50%); }
+  .callout b { display: block; font-size: 21px; font-weight: 700; line-height: 1.2; }
+  .callout span { display: block; font-size: 15px; color: #b5aba0; font-weight: 500; }
+</style>
+</head>
+<body>
+  <div class="edge"></div>
+  <div class="text">
+    <div class="brand">
+      <img src="../../docs/favicon.svg" alt="">
+      <span class="name">RacePace</span>
+      <span class="free">FREE</span>
+    </div>
+    <h1>Will you hit<br>your <em>goal time?</em></h1>
+    <p class="sub">Live goal pace, ahead/behind, projected finish and heart rate zones, right on your Garmin.</p>
+  </div>
+  <img class="watch" src="watch-race.png" alt="">
+  <script>
+    // Each callout: the point on the watch it marks (x, y in this page),
+    // and its two lines of text.
+    var callouts = [
+      [1080, 292, "Ahead or behind", "updated live"],
+      [998, 377, "Projected finish", "live estimate"],
+      [955, 506, "Heart rate zone", "colour coded"]
+    ];
+    callouts.forEach(function (c) {
+      var el = document.createElement("div");
+      el.className = "callout";
+      el.style.top = c[1] + "px";
+      el.innerHTML =
+        '<div class="dot" style="left:' + c[0] + 'px"></div>' +
+        '<div class="line" style="left:' + c[0] + 'px;width:' + (1232 - c[0]) + 'px"></div>' +
+        '<div class="label"><b>' + c[2] + '</b><span>' + c[3] + '</span></div>';
+      document.body.appendChild(el);
+    });
+  </script>
+</body>
+</html>

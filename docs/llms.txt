@@ -18,13 +18,13 @@ Up to six values at once, three per row, from:
 - Power and Average Power (running power in watts)
 - Distance and Elapsed Time
 
-Round screens also show a race progress ring and a heart rate zone arc around the edge. Optional pace alerts vibrate when you fall behind goal pace and again when you're back on it.
+Round screens also show the layout name at the top, a race progress ring and a heart rate zone arc around the edge, and your heart rate in its zone colour at the bottom centre whenever the arc is on. Optional pace alerts vibrate when you fall behind goal pace and again when you're back on it.
 
 ## Layouts
 
-- Race (default): Current Pace, Average Pace, Ahead/Behind; Projected Finish
+- Race (default): Current Pace, Average Pace, Ahead/Behind; Projected Finish; heart rate at the bottom centre
 - Training: Current Pace, Distance; Average Pace, Elapsed Time; heart rate at the bottom centre
-- Power: Current Pace, Power, Average Power; Distance, Elapsed Time; heart rate at the bottom centre
+- Power: Pace, Power, Average Power (labelled PACE, PWR, AVG under the POWER heading); Distance, Elapsed Time; heart rate at the bottom centre
 - Custom: choose which values show and in which row, from Garmin Connect on a phone. A custom layout is kept while a preset is in use.
 
 ## Setup

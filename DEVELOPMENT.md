@@ -64,3 +64,14 @@ To keep them working:
 The site is plain HTML and CSS in `docs/`, served by GitHub Pages from the `main` branch's `/docs` folder at <https://mrvautin.github.io/racepace/>. Pushing to `main` updates it. Preview it by opening `docs/index.html` in a browser.
 
 Screenshots are taken in the simulator on the **Forerunner 955** against an **#EBEBEB** background. The originals are in `resources/images/` (used by the README). The site only serves files inside `docs/`, so copy any new or changed image into `docs/images/` too.
+
+The hero banner (`resources/images/hero.png`, also used on the site and the store) is built from `resources/hero/hero.html`, using the Race screenshot cut out of its grey background as `resources/hero/watch-race.png`. After a new Race screenshot, make that cut-out again (any tool that turns the #EBEBEB background transparent), check the callout positions in `hero.html`, and render it at 1440 × 720:
+
+```sh
+cd resources/hero
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+  --allow-file-access-from-files --force-device-scale-factor=1 --window-size=1440,720 \
+  --screenshot=../images/hero.png "file://$PWD/hero.html"
+```
+
+Copy the result to `docs/images/hero.png`. Connect IQ Store images must be under 150 KB, so the store copy needs reducing to 256 colours first.
