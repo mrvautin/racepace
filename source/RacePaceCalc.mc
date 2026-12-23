@@ -1,4 +1,7 @@
 import Toybox.Lang;
+import Toybox.UserProfile;
+import Toybox.Time;
+import Toybox.Time.Gregorian;
 import Toybox.Application.Storage;
 import Toybox.Application.Properties;
 
@@ -444,13 +447,76 @@ module RacePaceCalc {
         return mins.format("%d") + ":" + secs.format("%02d");
     }
 
+    // Heart rate zones for the activity: the current sport's, or the
+    // default zones if those aren't usable. Some sports, and the
+    // simulator, return zones that aren't real (all zeros, or every
+    // boundary the same), which made every heart rate look like zone 5.
+    // With none usable, the zones are estimated from max heart rate,
+    // the way Garmin sets them up by default.
+    (:fullOnly)
+    function loadHeartRateZones() as Array<Number>? {
+        if (!(Toybox has :UserProfile) || !(UserProfile has :getHeartRateZones)) {
+            return null;
+        }
+        var z = null;
+        if (UserProfile has :getCurrentSport) {
+            z = UserProfile.getHeartRateZones(UserProfile.getCurrentSport());
+        }
+        if (!zonesOk(z)) {
+            z = UserProfile.getHeartRateZones(UserProfile.HR_ZONE_SPORT_GENERIC);
+        }
+        zonesEstimated = !zonesOk(z);
+        return zonesEstimated ? estimatedZones() : z;
+    }
+
+    // True while the zones in use are estimated, so the field keeps
+    // checking for real ones (the sport may not be known yet).
+    (:fullOnly)
+    var zonesEstimated as Boolean = false;
+
+    // Garmin's default zones: 50, 60, 70, 80, 90 and 100% of max heart
+    // rate, with max estimated as 220 minus age (180 if the birth year
+    // isn't set).
+    (:fullOnly)
+    function estimatedZones() as Array<Number> {
+        var max = 180;
+        var profile = UserProfile.getProfile();
+        if (profile != null && profile.birthYear != null && profile.birthYear > 1900) {
+            var year = Gregorian.info(Time.now(), Time.FORMAT_SHORT).year;
+            max = 220 - (year - profile.birthYear);
+        }
+        return [max / 2, max * 6 / 10, max * 7 / 10, max * 8 / 10, max * 9 / 10, max] as Array<Number>;
+    }
+
+    (:fullOnly)
+    function zonesOk(z as Array<Number>?) as Boolean {
+        return z != null && z.size() >= 6 && z[0] > 0 && z[5] > z[0];
+    }
+
+    // The 32 KB watches can't spare the bytes for the check above (it
+    // ran the fenix 6 out of memory), so they take the current sport's
+    // zones as they are. There they only colour the heart rate box.
+    (:liteOnly)
+    function loadHeartRateZones() as Array<Number>? {
+        if (!(Toybox has :UserProfile) || !(UserProfile has :getHeartRateZones)) {
+            return null;
+        }
+        var sport = UserProfile.HR_ZONE_SPORT_GENERIC;
+        if (UserProfile has :getCurrentSport) {
+            sport = UserProfile.getCurrentSport();
+        }
+        return UserProfile.getHeartRateZones(sport);
+    }
+
     // Which HR zone (1-5) a heart rate falls in, or 0 if there's no
     // reading or no zones. Below zone 1 counts as zone 1, so an easy
     // warm-up still gets a colour rather than looking broken. `zones` is
     // UserProfile.getHeartRateZones() output:
     // [zone 1 min, zone 1 max, zone 2 max, zone 3 max, zone 4 max, zone 5 max].
     function heartRateZone(hr as Number?, zones as Array<Number>?) as Number {
-        if (hr == null || hr <= 0 || zones == null || zones.size() < 6) {
+        // Zones whose top is no higher than their bottom aren't real
+        // (the simulator can report every boundary as the same number).
+        if (hr == null || hr <= 0 || zones == null || zones.size() < 6 || zones[5] <= zones[0]) {
             return 0;
         }
         for (var z = 1; z <= 4; z += 1) {

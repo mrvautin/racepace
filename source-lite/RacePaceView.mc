@@ -105,7 +105,7 @@ class RacePaceFieldView extends WatchUi.DataField {
         }
         if (!_hrZonesLoaded) {
             _hrZonesLoaded = true;
-            _hrZones = loadHeartRateZones();
+            _hrZones = RacePaceCalc.loadHeartRateZones();
         }
 
         refreshLayout();
@@ -200,16 +200,6 @@ class RacePaceFieldView extends WatchUi.DataField {
         }
     }
 
-    private function loadHeartRateZones() as Array<Number>? {
-        if (!(Toybox has :UserProfile) || !(UserProfile has :getHeartRateZones)) {
-            return null;
-        }
-        var sport = UserProfile.HR_ZONE_SPORT_GENERIC;
-        if (UserProfile has :getCurrentSport) {
-            sport = UserProfile.getCurrentSport();
-        }
-        return UserProfile.getHeartRateZones(sport);
-    }
 
     // Pace-alert state machine. Tracks how long the runner has been
     // continuously behind target pace (_deltaSec > 0, which requires

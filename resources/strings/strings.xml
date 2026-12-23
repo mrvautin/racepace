@@ -19,7 +19,7 @@
     <string id="posFinishTitle">Projected Finish (at current pace)</string>
     <string id="posDistanceTitle">Distance (covered so far)</string>
     <string id="posElapsedTitle">Elapsed Time (timer time)</string>
-    <string id="posHeartRateTitle">Heart Rate (coloured by HR zone; at the bottom centre on full round screens)</string>
+    <string id="posHeartRateTitle">Heart Rate (coloured by HR zone; always at the bottom centre on round screens with the zone arc on)</string>
     <string id="posAvgHeartRateTitle">Average Heart Rate (coloured by HR zone)</string>
     <string id="posPowerTitle">Power (3-second average, watts)</string>
     <string id="posAvgPowerTitle">Average Power (whole activity so far)</string>
@@ -27,7 +27,7 @@
     <string id="posTop">Top row (max 3)</string>
     <string id="posBottom">Bottom row (max 3)</string>
     <string id="showProgressRingTitle">Show Race Progress Ring (distance done vs. goal pace marker)</string>
-    <string id="showHeartRateArcTitle">Show Heart Rate Zone Arc (around the bottom of the screen)</string>
+    <string id="showHeartRateArcTitle">Show Heart Rate Zone Arc (around the bottom of the screen, with your heart rate at the bottom centre)</string>
     <string id="highlightDeltaTitle">Highlight Ahead/Behind in a coloured box</string>
     <string id="paceSmoothingTitle">Pace Smoothing (distance Current Pace averages over)</string>
     <string id="smoothing50">50 m - more responsive, more GPS jitter</string>

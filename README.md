@@ -1,4 +1,4 @@
-<img src="resources/images/hero.png" alt="RacePace on a Garmin Forerunner 955: current pace 5:06, average 5:04, 53 seconds ahead of goal pace, and a projected 25:24 finish, with the race progress ring and heart rate zone arc around the edge">
+<img src="resources/images/hero.png" alt="RacePace on a Garmin Forerunner 955 in the Race layout: current pace 2:58, average 2:58, 3:01 ahead of goal pace and a projected 14:50 finish, with heart rate 162 in its zone colour at the bottom">
 
 # RacePace
 
@@ -24,7 +24,7 @@ RacePace is a **free** Garmin Connect IQ data field for runners chasing a goal t
 - Set up on the watch, no phone needed
 
 <p>
-  <img src="resources/images/race-layout.png" width="220" alt="Race layout: current pace, average pace, 53 seconds ahead, projected finish 25:24">
+  <img src="resources/images/race-layout.png" width="220" alt="Race layout: current pace, average pace, 3:01 ahead, projected finish 14:50, heart rate at the bottom centre">
   <img src="resources/images/training-layout.png" width="220" alt="Training layout: current pace, distance, average pace, time, heart rate at the bottom centre">
   <img src="resources/images/power-layout.png" width="220" alt="Power layout: current pace, power, average power, distance, time, heart rate at the bottom centre">
 </p>
