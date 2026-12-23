@@ -65,7 +65,7 @@ The site is plain HTML and CSS in `docs/`, served by GitHub Pages from the `main
 
 Screenshots are taken in the simulator on the **Forerunner 955** against an **#EBEBEB** background. The originals are in `resources/images/` (used by the README). The site only serves files inside `docs/`, so copy any new or changed image into `docs/images/` too.
 
-The hero banner (`resources/images/hero.png`, also used on the site and the store) is built from `resources/hero/hero.html`, using the Race screenshot cut out of its grey background as `resources/hero/watch-race.png`. After a new Race screenshot, make that cut-out again (any tool that turns the #EBEBEB background transparent), check the callout positions in `hero.html`, and render it at 1440 × 720:
+The hero banner (`resources/images/hero.png`, also used on the site and the store) is built from `resources/hero/hero.html`, using the Race screenshot cut out of its grey background as `resources/hero/watch-race.png`. After a new Race screenshot (at least 650 px wide, so the banner doesn't stretch it), make that cut-out again: turn the #EBEBEB background transparent, and unmix the grey out of the pixels along the watch's edge rather than keeping them as they are, or they show as a pale outline on the dark banner. Then check the callout positions in `hero.html` and render it at 1440 × 720:
 
 ```sh
 cd resources/hero
@@ -74,4 +74,4 @@ cd resources/hero
   --screenshot=../images/hero.png "file://$PWD/hero.html"
 ```
 
-Copy the result to `docs/images/hero.png`. Connect IQ Store images must be under 150 KB, so the store copy needs reducing to 256 colours first.
+Copy the result to `docs/images/hero.png`. The store cover (500 × 500) is rendered the same way from `cover.html`. Connect IQ Store images must be under 150 KB, so the store copy needs reducing to 256 colours first.
